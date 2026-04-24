@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; margin: 20px; }
+nav { margin-bottom: 20px; }
+nav a { margin-right: 15px; text-decoration: none; color: blue; }
+section { margin-bottom: 30px; }
+form { max-width: 400px; }
+label { display: block; margin-top: 10px; }
+input { width: 100%; padding: 8px; margin-top: 5px; }
+button { margin-top: 15px; padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+button:hover { background-color: #45a049; }
