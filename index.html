@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        nav { margin-bottom: 20px; }
+        nav a { margin-right: 15px; text-decoration: none; color: blue; }
+        section { margin-bottom: 30px; }
+        form { max-width: 400px; }
+        label { display: block; margin-top: 10px; }
+        input { width: 100%; padding: 8px; margin-top: 5px; }
+        button { margin-top: 15px; padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Hospital Management System</h1>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#patients">Patient Management</a>
+            <a href="#appointments">Appointments</a>
+            <a href="#staff">Staff</a>
+        </nav>
+    </header>
+
+    <section id="dashboard">
+        <h2>Dashboard</h2>
+        <p>Overview of hospital operations.</p>
+        <ul>
+            <li>Total Patients: 150</li>
+            <li>Today's Appointments: 25</li>
+            <li>Available Beds: 10</li>
+        </ul>
+    </section>
+
+    <section id="patients">
+        <h2>Patient Management</h2>
+        <form id="patientForm">
+            <label for="patientName">Patient Name:</label>
+            <input type="text" id="patientName" required>
+
+            <label for="patientAge">Age:</label>
+            <input type="number" id="patientAge" required>
+
+            <label for="patientCondition">Condition:</label>
+            <input type="text" id="patientCondition" required>
+
+            <button type="submit">Add Patient</button>
+        </form>
+        <div id="patientList">
+            <h3>Patient List</h3>
+            <ul id="patientsUl"></ul>
+        </div>
+    </section>
+
+    <section id="appointments">
+        <h2>Appointments</h2>
+        <form id="appointmentForm">
+            <label for="apptPatient">Patient Name:</label>
+            <input type="text" id="apptPatient" required>
+
+            <label for="apptDate">Date:</label>
+            <input type="date" id="apptDate" required>
+
+            <label for="apptTime">Time:</label>
+            <input type="time" id="apptTime" required>
+
+            <button type="submit">Schedule Appointment</button>
+        </form>
+        <div id="appointmentList">
+            <h3>Scheduled Appointments</h3>
+            <ul id="appointmentsUl"></ul>
+        </div>
+    </section>
+
+    <section id="staff">
+        <h2>Staff Management</h2>
+        <p>Manage doctors, nurses, and administrative staff.</p>
+        <form id="staffForm">
+            <label for="staffName">Staff Name:</label>
+            <input type="text" id="staffName" required>
+
+            <label for="staffRole">Role:</label>
+            <select id="staffRole" required>
+                <option value="doctor">Doctor</option>
+                <option value="nurse">Nurse</option>
+                <option value="admin">Administrator</option>
+            </select>
+
+            <button type="submit">Add Staff</button>
+        </form>
+        <div id="staffList">
+            <h3>Staff List</h3>
+            <ul id="staffUl"></ul>
+        </div>
+    </section>
+
+    <script>
+        // Simple JavaScript for basic functionality (no backend)
+        document.getElementById('patientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('patientName').value;
+            const age = document.getElementById('patientAge').value;
+            const condition = document.getElementById('patientCondition').value;
+            const li = document.createElement('li');
+            li.textContent = `${name}, Age: ${age}, Condition: ${condition}`;
+            document.getElementById('patientsUl').appendChild(li);
+            this.reset();
+        });
+
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const patient = document.getElementById('apptPatient').value;
+            const date = document.getElementById('apptDate').value;
+            const time = document.getElementById('apptTime').value;
+            const li = document.createElement('li');
+            li.textContent = `${patient} - ${date} at ${time}`;
+            document.getElementById('appointmentsUl').appendChild(li);
+            this.reset();
+        });
+
+        document.getElementById('staffForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('staffName').value;
+            const role = document.getElementById('staffRole').value;
+            const li = document.createElement('li');
+            li.textContent = `${name} - ${role}`;
+            document.getElementById('staffUl').appendChild(li);
+            this.reset();
+        });
+    </script>
+</body>
+</html>
