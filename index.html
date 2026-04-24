@@ -24,6 +24,7 @@
             <a href="#patients">Patient Management</a>
             <a href="#appointments">Appointments</a>
             <a href="#staff">Staff</a>
+            <a href="#billing">Billing</a>
         </nav>
     </header>
 
@@ -99,6 +100,26 @@
         </div>
     </section>
 
+    <section id="billing">
+        <h2>Billing</h2>
+        <form id="billingForm">
+            <label for="billPatient">Patient Name:</label>
+            <input type="text" id="billPatient" required>
+
+            <label for="billAmount">Amount:</label>
+            <input type="number" id="billAmount" required>
+
+            <label for="billDescription">Description:</label>
+            <input type="text" id="billDescription" required>
+
+            <button type="submit">Generate Bill</button>
+        </form>
+        <div id="billList">
+            <h3>Bills</h3>
+            <ul id="billsUl"></ul>
+        </div>
+    </section>
+
     <script>
         // Simple JavaScript for basic functionality (no backend)
         document.getElementById('patientForm').addEventListener('submit', function(e) {
@@ -130,6 +151,17 @@
             const li = document.createElement('li');
             li.textContent = `${name} - ${role}`;
             document.getElementById('staffUl').appendChild(li);
+            this.reset();
+        });
+
+        document.getElementById('billingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const patient = document.getElementById('billPatient').value;
+            const amount = document.getElementById('billAmount').value;
+            const description = document.getElementById('billDescription').value;
+            const li = document.createElement('li');
+            li.textContent = `${patient} - $${amount} for ${description}`;
+            document.getElementById('billsUl').appendChild(li);
             this.reset();
         });
     </script>
